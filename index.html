@@ -435,12 +435,12 @@
 <section id="contact" class="wrap section">
   <h2 class="sec-title"><span class="sign">CONTACT</span> Questions and problems</h2>
   <p class="sec-lead">Stuck with an app or a mod, found a bug, or have an idea? Send a message and I'll reply by email.</p>
-  <form class="contact" id="contact-form" action="https://formsubmit.co/f67a278d5c4650fe8d4f651315b1aab0" method="POST">
-    <input type="hidden" name="_subject" value="Support request from johnevansau.com">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" value="https://johnevansau.com/thanks.html">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <form class="contact" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="50500809-8813-4baf-94c0-69fcb9b42efd">
+    <input type="hidden" name="subject" value="Support request from johnevansau.com">
+    <input type="hidden" name="from_name" value="johnevansau.com contact form">
+    <input type="hidden" name="redirect" value="https://johnevansau.com/thanks.html">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="row">
       <label>Your name<input type="text" name="name" required maxlength="100" autocomplete="name"></label>
       <label>Your email<input type="email" name="email" required maxlength="200" autocomplete="email"></label>
@@ -461,7 +461,7 @@
     <label>Message<textarea name="message" rows="6" required maxlength="5000" placeholder="What happened, which app version, and Windows or Android"></textarea></label>
     <button class="btn btn-amber" type="submit">Send message</button>
     <p class="form-status" role="status" aria-live="polite"></p>
-    <p class="note">Your message is delivered by <a href="https://formsubmit.co" target="_blank" rel="noopener">FormSubmit</a> and used only to reply to you.</p>
+    <p class="note">Your message is delivered by <a href="https://web3forms.com" target="_blank" rel="noopener">Web3Forms</a> and used only to reply to you.</p>
   </form>
 </section>
 
@@ -473,19 +473,19 @@
 </footer>
 
 <script>
-// Send the contact form in the background (FormSubmit's AJAX endpoint), so visitors stay on the page.
+// Send the contact form in the background (Web3Forms), so visitors stay on the page.
 (function () {
   var form = document.getElementById('contact-form');
   if (!form || !window.fetch) return;
   var status = form.querySelector('.form-status'), button = form.querySelector('button[type=submit]');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (form.elements._honey.value) return; // a bot filled the hidden field
+    if (form.elements.botcheck.checked) return; // a bot ticked the hidden box
     button.disabled = true; status.className = 'form-status'; status.textContent = 'Sending…';
     var data = {};
-    new FormData(form).forEach(function (v, k) { data[k] = v; });
-    var timeout = new Promise(function (_, reject) { setTimeout(function () { reject(new Error('timeout')); }, 90000); });
-    Promise.race([fetch('https://formsubmit.co/ajax/f67a278d5c4650fe8d4f651315b1aab0', {
+    new FormData(form).forEach(function (v, k) { if (k !== 'botcheck' && k !== 'redirect') data[k] = v; });
+    var timeout = new Promise(function (_, reject) { setTimeout(function () { reject(new Error('timeout')); }, 30000); });
+    Promise.race([fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data)
     }), timeout]).then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status); }); })
       .then(function () { form.reset(); status.className = 'form-status ok'; status.textContent = "Thanks, your message is on its way. I'll reply by email."; })
