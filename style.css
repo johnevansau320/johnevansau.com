@@ -153,3 +153,7 @@ nav a.nav-coffee:hover { color: #15120a; background: #ffc629; }
 .contact .note { margin: 0; }
 .contact .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 @media (max-width: 520px) { .contact { padding: 20px; } .contact .row { grid-template-columns: 1fr; } }
+.contact .form-status { margin: 0; min-height: 1.6em; color: var(--dim); }
+.contact .form-status.ok { color: #6fd08c; }
+.contact .form-status.err { color: #ff8a80; }
+.contact button:disabled { opacity: 0.6; cursor: wait; }
