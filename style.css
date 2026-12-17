@@ -141,3 +141,15 @@ nav a.nav-coffee:hover { color: #15120a; background: #ffc629; }
   .dl .btn { flex: 1 1 100%; }
   .app h3 { font-size: 26px; }
 }
+
+/* ------------------------------------------------------------------ contact */
+.contact { max-width: 720px; display: grid; gap: 16px; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 14px; padding: 28px; }
+.contact .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.contact label { display: grid; gap: 6px; font: 600 15px/1.2 "Barlow Condensed", sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.contact input, .contact select, .contact textarea { font: 400 17px/1.4 "Barlow", system-ui, sans-serif; color: var(--text); background: #0b0d10; border: 1px solid var(--panel-edge); border-radius: 8px; padding: 10px 12px; text-transform: none; letter-spacing: 0; }
+.contact textarea { resize: vertical; min-height: 140px; }
+.contact input:focus, .contact select:focus, .contact textarea:focus { outline: 3px solid #ffd04a; outline-offset: 1px; border-color: var(--amber); }
+.contact button { justify-self: start; cursor: pointer; font: inherit; font-weight: 700; }
+.contact .note { margin: 0; }
+.contact .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+@media (max-width: 520px) { .contact { padding: 20px; } .contact .row { grid-template-columns: 1fr; } }
