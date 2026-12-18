@@ -79,6 +79,17 @@
       "downloadUrl": "https://github.com/johnevansau320/ETS2-ATS-Mod-Manager/releases",
       "screenshot": "https://johnevansau.com/img/modmgr.jpg",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Truck Mod Manager AI",
+      "description": "Mod manager for American Truck Simulator and Euro Truck Simulator 2 that checks the load order for conflicts, reads the game log and can ask Claude for load-order suggestions with your own API key.",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Windows",
+      "softwareVersion": "1.3.0",
+      "downloadUrl": "https://github.com/johnevansau320/ETS2-ATS-Mod-Manager-AI/releases",
+      "screenshot": "https://johnevansau.com/img/modmgrai.jpg",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
     }
   ]
 }
@@ -283,6 +294,36 @@
       </div>
     </div>
   </article>
+
+  <!-- Mod Manager AI -->
+  <article class="app">
+    <div class="app-head">
+      <img class="app-icon" src="img/modmgrai-icon.png" alt="" width="64" height="64">
+      <div>
+        <h3>Truck Mod Manager AI</h3>
+        <p class="tags"><span>ETS2</span><span>ATS</span><span>Windows 1.3.0</span></p>
+      </div>
+    </div>
+    <div class="app-body">
+      <figure class="shot"><img src="img/modmgrai.jpg" alt="Truck Mod Manager AI with the game log panel on the left and the checked load order on the right" width="1264" height="781" loading="lazy"></figure>
+      <div class="app-text">
+        <p>Everything in Truck Mod Manager, plus help working out why your game misbehaves: it checks the load order for mods that clash, reads what the game reported last time you played, and can ask Claude for suggestions you apply with one click.</p>
+        <ul class="ticks">
+          <li><b>Check order</b>: mods that override each other, mods that have no effect, and fixes or patches below the mod they change</li>
+          <li><b>Game log</b>: errors grouped by mod, incompatible mods, and what changed since your last run</li>
+          <li><b>Ask AI</b> (optional): suggested moves with their reasons; Undo puts them back, nothing is saved until you click Save</li>
+          <li>Your profile name, Windows user name and folder paths are removed before anything is sent</li>
+          <li>Installs side by side with Truck Mod Manager and copies its settings on first start</li>
+        </ul>
+        <div class="dl">
+          <a class="btn btn-amber" href="https://github.com/johnevansau320/ETS2-ATS-Mod-Manager-AI/releases/download/v1.3.0/TruckModManagerAISetup-1.3.0.exe">Windows setup</a>
+          <a class="btn btn-ghost" href="https://github.com/johnevansau320/ETS2-ATS-Mod-Manager-AI/releases/download/v1.3.0/TruckModManagerAI-1.3.0-portable.zip">Windows portable (zip)</a>
+          <a class="btn btn-ghost" href="https://github.com/johnevansau320/ETS2-ATS-Mod-Manager-AI#readme">Read more</a>
+        </div>
+        <p class="note">Ask AI uses your own Claude API key and Anthropic account (typically about $0.10&ndash;0.20 per question); no key comes with the app. Everything else works without one. <a href="https://github.com/johnevansau320/ETS2-ATS-Mod-Manager-AI/releases">All releases</a></p>
+      </div>
+    </div>
+  </article>
 </section>
 
 <div class="lane" aria-hidden="true"></div>
@@ -454,6 +495,7 @@
         <option>ETS2-ATS Instrument Cluster</option>
         <option>ETS2 Tachograph</option>
         <option>Truck Mod Manager</option>
+        <option>Truck Mod Manager AI</option>
         <option>A truck mod</option>
         <option>Something else</option>
       </select>
